@@ -1,186 +1,281 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7fb">
-  <title>Form Triase IGD | SIMRS Sehat Sentosa</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172b4d;
-      --muted: #64748b;
-      --line: #dce4ee;
-      --surface: #fff;
-      --canvas: #f4f7fb;
-      --brand: #126b68;
-      --brand-dark: #0e5553;
-      --focus: #27a69e;
-      --radius: 14px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Triase IGD | SIMRS</title>
 
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.5; }
-    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
-    .topbar-inner, main { width: min(100% - 32px, 960px); margin-inline: auto; }
-    .topbar-inner { min-height: 68px; display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: var(--brand); font-size: 22px; font-weight: 800; }
-    .brand-name { font-weight: 750; letter-spacing: -.02em; }
-    .brand-subtitle { color: var(--muted); font-size: .82rem; }
-    main { padding-block: 34px 56px; }
-    .page-heading { margin-bottom: 22px; }
-    .eyebrow { color: var(--brand); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    h1 { margin: 5px 0 6px; font-size: clamp(1.55rem, 4vw, 2rem); letter-spacing: -.04em; }
-    .intro { margin: 0; color: var(--muted); }
-    .notice { margin-top: 18px; padding: 12px 14px; border: 1px solid #b9ddd8; border-radius: 10px; background: #eef9f7; color: #245c58; font-size: .9rem; }
-    form { display: grid; gap: 18px; }
-    .card { padding: clamp(18px, 4vw, 26px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 16px rgb(23 43 77 / 4%); }
-    .section-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
-    .section-number { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #e8f4f3; color: var(--brand); font-size: .85rem; font-weight: 800; }
-    h2 { margin: 1px 0 2px; font-size: 1.08rem; }
-    .section-help { margin: 0; color: var(--muted); font-size: .86rem; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .field { min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    label, legend { display: block; margin-bottom: 6px; font-size: .88rem; font-weight: 700; }
-    .optional { color: var(--muted); font-size: .78rem; font-weight: 500; }
-    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
-    textarea { min-height: 112px; resize: vertical; }
-    input::placeholder, textarea::placeholder { color: #94a3b8; }
-    input:focus, select:focus, textarea:focus { outline: 3px solid rgb(39 166 158 / 20%); border-color: var(--focus); }
-    .hint { margin: 5px 0 0; color: var(--muted); font-size: .78rem; }
-    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .triage-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .triage-option { position: relative; }
-    .triage-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .triage-option label { display: flex; align-items: flex-start; gap: 10px; height: 100%; margin: 0; padding: 13px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-    .triage-option label::before { content: ""; flex: 0 0 17px; width: 17px; height: 17px; margin-top: 2px; border: 2px solid #94a3b8; border-radius: 50%; }
-    .triage-option input:checked + label { border-color: var(--brand); background: #f0f9f8; box-shadow: 0 0 0 1px var(--brand); }
-    .triage-option input:checked + label::before { border: 5px solid var(--brand); }
-    .triage-option input:focus-visible + label { outline: 3px solid rgb(39 166 158 / 35%); outline-offset: 2px; }
-    .triage-option strong { display: block; font-size: .91rem; }
-    .triage-option small { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; font-weight: 400; }
-    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; }
-    .red { background: #d92d20; } .yellow { background: #e8a700; } .green { background: #24945a; } .black { background: #354052; }
-    .actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .button { min-height: 46px; padding: 11px 20px; border: 0; border-radius: 9px; font: inherit; font-weight: 750; cursor: pointer; }
-    .button-primary { background: var(--brand); color: #fff; }
-    .button-primary:hover { background: var(--brand-dark); }
-    .button-secondary { border: 1px solid var(--line); background: #fff; color: var(--ink); }
-    .status { width: 100%; margin: 0; color: var(--brand-dark); text-align: right; font-size: .9rem; }
-    .required-note { margin: 0 auto 0 0; color: var(--muted); font-size: .8rem; }
-    footer { padding-top: 14px; color: var(--muted); font-size: .78rem; text-align: center; }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    @media (max-width: 600px) {
-      .topbar-inner, main { width: min(100% - 24px, 960px); }
-      main { padding-top: 25px; }
-      .grid, .triage-options { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .actions { display: grid; grid-template-columns: 1fr 1fr; }
-      .required-note, .status { grid-column: 1 / -1; text-align: left; }
-      .button { width: 100%; }
-    }
-  </style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f6fa;
+            color: #183247;
+        }
+
+        header {
+            background: #145da0;
+            color: white;
+            padding: 20px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #145da0;
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd6df;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #145da0;
+            box-shadow: 0 0 0 2px rgba(20,93,160,0.15);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-reset {
+            background: #e5eaf0;
+            color: #34495e;
+        }
+
+        .btn-save {
+            background: #145da0;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #0d477c;
+        }
+
+        .btn-reset:hover {
+            background: #d3dce5;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mark" aria-hidden="true">+</div>
-      <div>
-        <div class="brand-name">SIMRS Sehat Sentosa</div>
-        <div class="brand-subtitle">Instalasi Gawat Darurat</div>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <div class="page-heading">
-      <div class="eyebrow">Pelayanan IGD</div>
-      <h1>Formulir Triase Pasien</h1>
-      <p class="intro">Catat identitas kunjungan, keluhan, kategori triase, dan tanda vital pasien.</p>
-      <div class="notice" role="note"><strong>Purwarupa antarmuka.</strong> Data yang dimasukkan di halaman ini tidak dikirim atau disimpan. Penentuan kategori triase harus dilakukan oleh tenaga kesehatan sesuai protokol fasilitas.</div>
-    </div>
+<header>
+    <h2>SIMRS - Instalasi Gawat Darurat</h2>
+    <p>Modul Pendaftaran dan Triase Pasien</p>
+</header>
 
-    <form id="triage-form">
-      <section class="card" aria-labelledby="patient-heading">
-        <div class="section-heading">
-          <span class="section-number" aria-hidden="true">01</span>
-          <div><h2 id="patient-heading">Data rekam medis &amp; kunjungan</h2><p class="section-help">Isi identitas minimum dan waktu kedatangan pasien.</p></div>
-        </div>
-        <div class="grid">
-          <div class="field">
-            <label for="no_rm">Nomor rekam medis <span aria-hidden="true">*</span></label>
-            <input id="no_rm" name="no_rm" type="text" autocomplete="off" maxlength="32" placeholder="Contoh: RM-000123" required>
-          </div>
-          <div class="field">
-            <label for="nik_anonim">NIK anonim / pseudonim <span aria-hidden="true">*</span></label>
-            <input id="nik_anonim" name="nik_anonim" type="text" autocomplete="off" maxlength="128" placeholder="Masukkan identitas yang telah dianonimkan" required>
-            <p class="hint">Jangan masukkan NIK asli pada purwarupa ini.</p>
-          </div>
-          <div class="field">
-            <label for="waktu_kedatangan">Waktu kedatangan <span aria-hidden="true">*</span></label>
-            <input id="waktu_kedatangan" name="waktu_kedatangan" type="datetime-local" required>
-          </div>
-        </div>
-      </section>
+<div class="container">
+    <div class="card">
 
-      <section class="card" aria-labelledby="triage-heading">
-        <div class="section-heading">
-          <span class="section-number" aria-hidden="true">02</span>
-          <div><h2 id="triage-heading">Penilaian triase awal</h2><p class="section-help">Pilih kategori sesuai hasil penilaian klinis dan protokol yang berlaku.</p></div>
-        </div>
-        <div class="grid">
-          <fieldset class="field full">
-            <legend>Kategori triase <span aria-hidden="true">*</span></legend>
-            <div class="triage-options">
-              <div class="triage-option"><input id="triase-merah" name="kategori_triase" type="radio" value="Merah" required><label for="triase-merah"><span><strong><i class="dot red"></i>Merah — Resusitasi</strong><small>Kondisi mengancam nyawa; perlu penanganan segera.</small></span></label></div>
-              <div class="triage-option"><input id="triase-kuning" name="kategori_triase" type="radio" value="Kuning"><label for="triase-kuning"><span><strong><i class="dot yellow"></i>Kuning — Urgent</strong><small>Perlu penilaian dan penanganan segera.</small></span></label></div>
-              <div class="triage-option"><input id="triase-hijau" name="kategori_triase" type="radio" value="Hijau"><label for="triase-hijau"><span><strong><i class="dot green"></i>Hijau — Non-urgent</strong><small>Kondisi relatif stabil; dapat menunggu sesuai alur.</small></span></label></div>
-              <div class="triage-option"><input id="triase-hitam" name="kategori_triase" type="radio" value="Hitam"><label for="triase-hitam"><span><strong><i class="dot black"></i>Hitam — Expectant / meninggal</strong><small>Gunakan hanya sesuai protokol dan penilaian klinis.</small></span></label></div>
+        <h1>Formulir Input Triase IGD</h1>
+        <p>Silakan lengkapi data pendaftaran dan pemeriksaan awal pasien.</p>
+
+        <form id="formTriase">
+
+            <h3>1. Data Pendaftaran</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="no_rm">Nomor Rekam Medis</label>
+                    <input type="text" id="no_rm" name="no_rm"
+                           placeholder="Masukkan nomor rekam medis" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nik_anonim">NIK Anonim</label>
+                    <input type="text" id="nik_anonim" name="nik_anonim"
+                           placeholder="Masukkan identitas anonim" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="waktu_kedatangan">Waktu Kedatangan</label>
+                    <input type="datetime-local" id="waktu_kedatangan"
+                           name="waktu_kedatangan" required>
+                </div>
+
             </div>
-          </fieldset>
-          <div class="field full">
-            <label for="keluhan_utama">Keluhan utama <span aria-hidden="true">*</span></label>
-            <textarea id="keluhan_utama" name="keluhan_utama" maxlength="2000" placeholder="Tuliskan keluhan utama, waktu mulai, dan informasi relevan yang disampaikan pasien..." required></textarea>
-          </div>
-        </div>
-      </section>
 
-      <section class="card" aria-labelledby="vitals-heading">
-        <div class="section-heading">
-          <span class="section-number" aria-hidden="true">03</span>
-          <div><h2 id="vitals-heading">Tanda vital</h2><p class="section-help">Masukkan hasil pengukuran awal; satuan ditampilkan pada label.</p></div>
-        </div>
-        <div class="grid">
-          <div class="field"><label for="sistol">Tekanan darah sistolik <span class="optional">(mmHg)</span></label><input id="sistol" name="sistol" type="number" min="1" max="350" step="1" inputmode="numeric" placeholder="Contoh: 120"></div>
-          <div class="field"><label for="diastol">Tekanan darah diastolik <span class="optional">(mmHg)</span></label><input id="diastol" name="diastol" type="number" min="1" max="250" step="1" inputmode="numeric" placeholder="Contoh: 80"></div>
-          <div class="field"><label for="nadi">Frekuensi nadi <span class="optional">(denyut/menit)</span></label><input id="nadi" name="nadi" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="Contoh: 80"></div>
-          <div class="field"><label for="suhu">Suhu tubuh <span class="optional">(°C)</span></label><input id="suhu" name="suhu" type="number" min="1" max="50" step="0.1" inputmode="decimal" placeholder="Contoh: 36,5"></div>
-          <div class="field"><label for="rr">Frekuensi pernapasan / RR <span class="optional">(napas/menit)</span></label><input id="rr" name="rr" type="number" min="1" max="150" step="1" inputmode="numeric" placeholder="Contoh: 18"></div>
-          <div class="field"><label for="spo2">Saturasi oksigen / SpO₂ <span class="optional">(%)</span></label><input id="spo2" name="spo2" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Contoh: 98"></div>
-        </div>
-      </section>
+            <h3>2. Penilaian Triase</h3>
 
-      <div class="actions">
-        <p class="required-note"><span aria-hidden="true">*</span> Wajib diisi</p>
-        <button class="button button-secondary" type="reset">Bersihkan</button>
-        <button class="button button-primary" type="submit">Simpan triase</button>
-        <p class="status" id="form-status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-    <footer>Purwarupa untuk demonstrasi antarmuka — bukan pengganti protokol klinis atau sistem rekam medis produksi.</footer>
-  </main>
+            <div class="form-grid">
 
-  <script>
-    // Demo only: prevent a browser GET submission so patient data is never put in the URL.
-    document.getElementById('triage-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      document.getElementById('form-status').textContent = 'Validasi formulir berhasil. Purwarupa ini tidak menyimpan atau mengirim data.';
+                <div class="form-group">
+                    <label for="kategori_triase">Kategori Triase</label>
+                    <select id="kategori_triase" name="kategori_triase" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="Merah">Merah</option>
+                        <option value="Kuning">Kuning</option>
+                        <option value="Hijau">Hijau</option>
+                        <option value="Hitam">Hitam</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="keluhan_utama">Keluhan Utama</label>
+                    <textarea id="keluhan_utama" name="keluhan_utama"
+                              placeholder="Masukkan keluhan utama pasien"
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <h3>3. Pemeriksaan Tanda Vital</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="sistol">Tekanan Darah Sistol (mmHg)</label>
+                    <input type="number" id="sistol" name="sistol"
+                           min="0" placeholder="Contoh: 120">
+                </div>
+
+                <div class="form-group">
+                    <label for="diastol">Tekanan Darah Diastol (mmHg)</label>
+                    <input type="number" id="diastol" name="diastol"
+                           min="0" placeholder="Contoh: 80">
+                </div>
+
+                <div class="form-group">
+                    <label for="nadi">Nadi (kali/menit)</label>
+                    <input type="number" id="nadi" name="nadi"
+                           min="0" placeholder="Contoh: 88">
+                </div>
+
+                <div class="form-group">
+                    <label for="suhu">Suhu Tubuh (°C)</label>
+                    <input type="number" id="suhu" name="suhu"
+                           min="20" max="50" step="0.1"
+                           placeholder="Contoh: 36.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="rr">Frekuensi Pernapasan / RR</label>
+                    <input type="number" id="rr" name="rr"
+                           min="0" placeholder="Contoh: 20">
+                </div>
+
+                <div class="form-group">
+                    <label for="spo2">Saturasi Oksigen / SpO2 (%)</label>
+                    <input type="number" id="spo2" name="spo2"
+                           min="0" max="100" step="0.01"
+                           placeholder="Contoh: 98">
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="reset" class="btn-reset">Reset</button>
+                <button type="submit" class="btn-save">Simpan</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById("formTriase").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        alert("Data formulir berhasil divalidasi. Data belum tersimpan ke database.");
     });
-    document.getElementById('triage-form').addEventListener('reset', function () {
-      document.getElementById('form-status').textContent = '';
-    });
-  </script>
+</script>
+
 </body>
 </html>
