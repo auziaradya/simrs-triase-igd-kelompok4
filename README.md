@@ -1,10 +1,3 @@
-simrs-triase-igd-kelompok4/
-├── .env
-├── .gitignore
-├── README.md
-├── ddl.sql
-└── triase-igd.html
-
 SimRS — Modul Triase & Pendaftaran IGD
 RS Sehat Sentosa
 
@@ -28,7 +21,7 @@ Antarmuka berada dalam bentuk statis dan tidak mengirim atau menyimpan data pada
 2. Struktur Direktori
 Text
 simrs-triase-igd-kelompok4/
-├── .env
+├── .env.example
 ├── .gitignore
 ├── README.md
 ├── ddl.sql
